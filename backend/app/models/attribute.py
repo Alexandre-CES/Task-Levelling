@@ -18,7 +18,8 @@ class Attribute(Base):
     __tablename__ = "attributes"
 
     id = Column(Integer, primary_key=True, unique=True)
-    name = Column(String(50), unique=True, nullable=False)
+    name = Column(String(20), unique=True, nullable=False)
+    short_name = Column(String(3), unique=True, nullable=False) #STR, INT, DEX
     icon = Column(String(50), nullable=False)
     # Default points lost per missed daily quest linked to this attribute
     decay_rate_per_miss = Column(Float, default=0.2, nullable=False)
@@ -51,7 +52,7 @@ class PlayerAttribute(Base):
         index=True,
     )
     # Float allows fractional decay (e.g., -0.2) without losing precision
-    current_value = Column(Float, default=10.0, nullable=False)
+    current_value = Column(Float, default=0.0, nullable=False)
     last_trained_at = Column(DateTime, nullable=True)
 
     player = relationship("Player", back_populates="player_attributes")
